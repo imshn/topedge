@@ -89,10 +89,10 @@ LINK_FIXES = {
 # Clean titles and descriptions for the main pages.
 PAGES = {
     "index.html": ("Top Edge Mediaworks - Brand Management | Digital Marketing Agency in Aurangabad",
-                   "Brand management and digital marketing agency in Aurangabad (Chhatrapati Sambhajinagar): SEO, Google and Meta ads, social media and AI content.",
+                   "Digital marketing agency in Chh. Sambhajinagar (Aurangabad) for AI marketing, performance marketing on Google and Meta ads, website development, SEO and social media.",
                    "/"),
     "about.html": ("About Top Edge MediaWorks | Digital Marketing Agency in Aurangabad", None, "/about"),
-    "service.html": ("Digital Marketing Services: SEO, Google Ads, Social Media, AI | Top Edge MediaWorks", None, "/service"),
+    "service.html": ("Services: AI Marketing, Performance Marketing, Website Development | Top Edge MediaWorks", "AI marketing, performance marketing, website development, SEO, social media, branding and print advertising from Top Edge Mediaworks in Chh. Sambhajinagar (Aurangabad).", "/service"),
     "packages.html": ("Digital Marketing Packages: SEO, Ads, Content, Social Media | Top Edge MediaWorks", None, "/packages"),
     "cases.html": ("Case Studies: Digital Marketing Results | Top Edge MediaWorks", None, "/cases"),
     "cases-details-1.html": ("Jaju's Professional Academy Case Study | Top Edge MediaWorks",
