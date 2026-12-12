@@ -48,6 +48,24 @@ POSTS = [
 ]
 SLUGS = {p[1] for p in POSTS}
 
+# Search and social descriptions for each post (about 150 characters).
+DESCRIPTIONS = {
+    'google-ads-vs-meta-ads': 'Google Ads or Meta Ads? Compare intent, cost per lead and ROI, and see when to use each platform, or both, to drive more sales in 2026.',
+    'how-to-start-google-ads': "A beginner's step-by-step guide to launching your first Google Ads campaign in 2026: account setup, keywords, ad copy, budgets and tracking.", 'ai-image-generation': 'How AI image generation cuts product photography costs by up to 70%, with tools, workflows and tips for e-commerce brands.',
+    'best-agency-aurangabad': 'What to look for when choosing a digital marketing agency in Aurangabad: red flags, questions to ask and a checklist to compare agencies.',
+    'seo-vs-ppc': 'SEO or PPC? Compare timelines, cost per lead and long-term ROI, and see which strategy, or which mix, will bring your business more leads.',
+    'ai-video-generation': 'Create professional marketing videos in minutes with AI: tools, costs, use cases and a simple workflow for businesses.',
+    'meta-ads-tutorial': 'A step-by-step Facebook and Instagram ads tutorial for reaching local customers in Aurangabad: targeting, budgets, creatives and tracking.',
+    'performance-marketing-roi': 'What performance marketing is, how pay-for-results campaigns work, and how to measure and improve ROI on Google and Meta ads.',
+    'seo-checklist-2026': 'The essential SEO checklist for 2026: 30 technical, on-page and off-page checks to help your website rank higher on Google.',
+    'influencer-marketing-roi': 'Does influencer marketing pay off for small businesses? Why micro-influencers often win, what it costs and how to measure ROI.',
+    'ai-3d-modeling-ecommerce': 'How e-commerce brands use AI 3D modeling to show products from every angle at a fraction of traditional 3D costs.',
+    'social-media-strategy-2026': 'A step-by-step social media marketing plan for 2026: goals, platforms, content calendar, posting rhythm and measuring results.',
+    'lead-generation-funnel': 'How top agencies build a lead generation funnel, from awareness to decision, and qualify leads so sales time goes to the right prospects.',
+    'website-vs-mobile-app': 'Should your business build a website or a mobile app first? Compare cost, reach and upkeep, and learn when an app is worth it.',
+    'video-content-without-budget': 'How to create marketing videos without expensive production: phone shooting, free tools, AI helpers and content ideas that work.',
+}
+
 # Old or mistyped blog links used inside the posts -> the real slug.
 LINK_FIXES = {
     "google-ads-guide": "how-to-start-google-ads",
@@ -218,28 +236,30 @@ def parse_post(path):
 
 
 def cover_svg(title, category, path):
+    """Branded cover. Text sits in the centre so it survives the card's crop."""
     words, lines, cur = title.split(), [], ""
     for w in words:
-        if len(cur) + len(w) + 1 > 26:
+        if len(cur) + len(w) + 1 > 30:
             lines.append(cur)
             cur = w
         else:
             cur = f"{cur} {w}".strip()
     lines.append(cur)
-    lines = lines[:5]
-    y0 = 200 - (len(lines) - 1) * 23
-    tspans = "".join(
-        f'<text x="48" y="{y0 + i * 46}" font-size="36" font-weight="700" fill="#ffffff">{esc(l)}</text>'
+    lines = lines[:4]
+    y0 = 212 - (len(lines) - 1) * 16
+    text = "".join(
+        f'<text x="332" y="{y0 + i * 32}" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">{esc(l)}</text>'
         for i, l in enumerate(lines)
     )
+    pill_w = 24 + len(category) * 9
+    pill_y = y0 - 64
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="664" height="400" viewBox="0 0 664 400" font-family="Arial, Helvetica, sans-serif">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#151515"/><stop offset="1" stop-color="#2a1a12"/></linearGradient></defs>
+<defs><radialGradient id="g" cx="0.5" cy="0.45" r="0.75"><stop offset="0" stop-color="#2a1a12"/><stop offset="1" stop-color="#101010"/></radialGradient></defs>
 <rect width="664" height="400" fill="url(#g)"/>
-<circle cx="600" cy="60" r="120" fill="#e56f40" opacity="0.18"/>
-<rect x="48" y="40" width="{24 + len(category) * 10}" height="34" rx="17" fill="#e56f40"/>
-<text x="60" y="63" font-size="16" font-weight="700" fill="#ffffff">{esc(category)}</text>
-{tspans}
-<text x="48" y="368" font-size="16" fill="#e56f40" font-weight="700">TOP EDGE MEDIAWORKS</text>
+<rect x="{332 - pill_w / 2}" y="{pill_y}" width="{pill_w}" height="28" rx="14" fill="#e56f40"/>
+<text x="332" y="{pill_y + 19}" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">{esc(category.upper())}</text>
+{text}
+<text x="332" y="{y0 + len(lines) * 32 + 22}" font-size="13" fill="#e56f40" font-weight="700" letter-spacing="3" text-anchor="middle">TOP EDGE MEDIAWORKS</text>
 </svg>
 """
     path.write_text(svg, encoding="utf-8")
@@ -288,6 +308,7 @@ def build_posts():
     index = []
     for md_name, slug, category, date in POSTS:
         title, desc, reading, body_html = parse_post(ROOT / "blogs" / md_name)
+        desc = DESCRIPTIONS.get(slug, desc)
         url = f"/blog/{slug}"
         schema = {
             "@context": "https://schema.org",
