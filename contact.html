@@ -7,12 +7,12 @@
   <!-- build:head -->
   <title>Contact Top Edge MediaWorks | Free Digital Marketing Consultation</title>
   <meta name="description" content="Contact Top Edge MediaWorks in Aurangabad, Chh. Sambhajinagar for SEO, AI image/video generation, and performance marketing consultation.">
-  <link rel="canonical" href="https://www.topedgemediaworks.in/contact.html">
+  <link rel="canonical" href="https://www.topedgemediaworks.in/contact">
   <meta property="og:site_name" content="Top Edge Mediaworks - Brand Management">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Contact Top Edge MediaWorks | Free Digital Marketing Consultation">
   <meta property="og:description" content="Contact Top Edge MediaWorks in Aurangabad, Chh. Sambhajinagar for SEO, AI image/video generation, and performance marketing consultation.">
-  <meta property="og:url" content="https://www.topedgemediaworks.in/contact.html">
+  <meta property="og:url" content="https://www.topedgemediaworks.in/contact">
   <meta property="og:image" content="https://www.topedgemediaworks.in/dd.jpeg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contact Top Edge MediaWorks | Free Digital Marketing Consultation">
@@ -81,6 +81,80 @@
       color: #ff6b6b;
       font-size: 0.8rem;
       margin-top: 0.2rem;
+      min-height: 1em;
+    }
+
+    .contact-form .form-group.has-error input,
+    .contact-form .form-group.has-error textarea {
+      border-bottom-color: #ff6b6b;
+    }
+
+    .contact-form button[disabled] {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .contact-form .btn-spinner {
+      display: none;
+      width: 14px;
+      height: 14px;
+      margin-right: 0.5rem;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      vertical-align: -2px;
+      animation: te-spin 0.8s linear infinite;
+    }
+
+    .contact-form button.is-loading .btn-spinner {
+      display: inline-block;
+    }
+
+    @keyframes te-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .te-form-status {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 0.9rem 1rem;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .te-form-status.is-visible {
+      display: block;
+    }
+
+    .te-form-status.is-success {
+      background: rgba(76, 175, 80, 0.12);
+      border-color: rgba(76, 175, 80, 0.5);
+      color: #b9f6bd;
+    }
+
+    .te-form-status.is-error {
+      background: rgba(255, 107, 107, 0.1);
+      border-color: rgba(255, 107, 107, 0.5);
+      color: #ffc9c9;
+    }
+
+    .te-form-status a {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    .newsletter-form-block .te-form-status {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .newsletter-form-block .newsletter-error {
+      color: #ff6b6b;
+      font-size: 0.8rem;
+      margin-top: 0.4rem;
+      min-height: 1em;
     }
   </style>
 
@@ -187,10 +261,14 @@
   fbq('track', 'PageView');
 </script>
 <noscript>
-  <img height="1" width="1"
+  <img decoding="async" height="1" width="1"
   src="https://www.facebook.com/tr?id=1130129562723086&ev=PageView&noscript=1"/>
 </noscript>
 <!-- End Meta Pixel Code -->
+  <!-- build:schema -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ContactPage", "name": "Contact Top Edge Mediaworks", "url": "https://www.topedgemediaworks.in/contact", "isPartOf": {"@id": "https://www.topedgemediaworks.in/#website"}, "about": {"@id": "https://www.topedgemediaworks.in/#business"}, "inLanguage": "en-IN"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://www.topedgemediaworks.in/#business", "name": "Top Edge MediaWorks", "alternateName": "Top Edge Mediaworks - Brand Management", "description": "Brand management and digital marketing agency in Aurangabad (Chhatrapati Sambhajinagar): SEO, performance marketing on Google and Meta, social media, branding, websites and AI content.", "url": "https://www.topedgemediaworks.in/", "logo": "https://www.topedgemediaworks.in/icons/icon-512.png", "image": "https://www.topedgemediaworks.in/dd.jpeg", "telephone": "+918983334443", "email": "help@topedgemediaworks.in", "address": {"@type": "PostalAddress", "streetAddress": "Samarth Nagar", "addressLocality": "Chhatrapati Sambhajinagar (Aurangabad)", "addressRegion": "Maharashtra", "addressCountry": "IN"}, "foundingDate": "2018", "founder": {"@type": "Person", "@id": "https://www.topedgemediaworks.in/about#suyog-rathi", "name": "Suyog Rathi", "jobTitle": "Founder", "image": "https://www.topedgemediaworks.in/suyog.jpg"}, "sameAs": ["https://www.instagram.com/topedgemediaworks/", "https://www.facebook.com/61566788466674"], "contactPoint": {"@type": "ContactPoint", "telephone": "+918983334443", "email": "help@topedgemediaworks.in", "contactType": "sales", "areaServed": "IN", "availableLanguage": ["en", "hi", "mr"]}, "areaServed": [{"@type": "City", "name": "Chhatrapati Sambhajinagar"}, {"@type": "City", "name": "Aurangabad"}, {"@type": "Country", "name": "India"}], "knowsAbout": ["Digital marketing", "Performance marketing", "Search engine optimisation", "Google Ads", "Meta Ads", "Social media marketing", "Brand management", "Website development", "Print and outdoor advertising", "AI content creation"]}</script>
+  <!-- /build:schema -->
 </head>
 
 <body>
@@ -207,8 +285,8 @@
                     <div id="w-node-_9493f00e-ac0a-6d00-a696-69b6897ac399-897ac392" class="logo-block">
                       <div href="#" class="logo-wrapper">
                         <div class="logo-flex">
-                          <img src="./temw website/logo.png" loading="lazy"
-                            alt="Alternate Logo – Markething Webflow Template">
+                          <img decoding="async" src="./temw website/logo.webp" loading="lazy"
+                            alt="Top Edge Mediaworks logo">
                         </div>
                       </div>
                     </div>
@@ -263,7 +341,7 @@
                             </div>
                           </div>
                         </a></div>
-                      <div class="nav-link-overflow"><a href="./about.html"
+                      <div class="nav-link-overflow"><a href="/about"
                           data-w-id="9493f00e-ac0a-6d00-a696-69b6897ac3b7" class="nav-link w-inline-block"
                           style="transform: translate3d(0px, 110%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
                           <div class="nav-link-inner-flex">
@@ -303,7 +381,7 @@
                             </div>
                           </div>
                         </a></div>
-                      <div class="nav-link-overflow"><a href="/service.html"
+                      <div class="nav-link-overflow"><a href="/service"
                           data-w-id="9493f00e-ac0a-6d00-a696-69b6897ac3c7" class="nav-link w-inline-block"
                           style="transform: translate3d(0px, 110%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
                           <div class="nav-link-inner-flex">
@@ -343,7 +421,7 @@
                             </div>
                           </div>
                         </a></div>
-                      <div class="nav-link-overflow"><a href="/cases.html"
+                      <div class="nav-link-overflow"><a href="/cases"
                           data-w-id="9493f00e-ac0a-6d00-a696-69b6897ac3d7" class="nav-link w-inline-block"
                           style="transform: translate3d(0px, 110%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
                           <div class="nav-link-inner-flex">
@@ -383,7 +461,7 @@
                             </div>
                           </div>
                         </a></div>
-                      <div class="nav-link-overflow"><a href="./contact.html"
+                      <div class="nav-link-overflow"><a href="/contact"
                           data-w-id="9493f00e-ac0a-6d00-a696-69b6897ac3e7" class="nav-link w-inline-block"
                           style="transform: translate3d(0px, 110%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
                           <div class="nav-link-inner-flex">
@@ -426,7 +504,7 @@
 
 
 
-                      <div class="nav-link-overflow"><a href="./packages.html"
+                      <div class="nav-link-overflow"><a href="/packages"
                           data-w-id="9493f00e-ac0a-6d00-a696-69b6897ac3e7" class="nav-link w-inline-block"
                           style="transform: translate3d(0px, 110%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
                           <div class="nav-link-inner-flex">
@@ -472,7 +550,7 @@
 
 
                       <div class="nav-link-overflow">
-                        <a href="./gallery.html" data-w-id="9493f00e-ac0a-6d00-a696-69b6897ac3e7"
+                        <a href="/gallery" data-w-id="9493f00e-ac0a-6d00-a696-69b6897ac3e7"
                           class="nav-link w-inline-block" style="
                                     transform: translate3d(0px, 110%, 0px)
                                       scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg)
@@ -563,7 +641,7 @@
                                   <div class="middle-underline"></div>
                                   <div class="underline-button is-grey"></div>
                               </div>
-                          </a><a href="https://www.instagram.com/"
+                          </a><a href="https://www.instagram.com/topedgemediaworks/" target="_blank" rel="noopener"
                               data-w-id="9493f00e-ac0a-6d00-a696-69b6897ac403" target="_blank"
                               class="main-button w-inline-block">
                               <div class="button-inner-flex">
@@ -628,7 +706,7 @@
                             <div class="middle-underline"></div>
                             <div class="underline-button is-grey"></div>
                           </div>
-                        </a><a href="https://www.instagram.com/" data-w-id="9493f00e-ac0a-6d00-a696-69b6897ac403"
+                        </a><a href="https://www.instagram.com/topedgemediaworks/" target="_blank" rel="noopener" data-w-id="9493f00e-ac0a-6d00-a696-69b6897ac403"
                           target="_blank" class="main-button w-inline-block">
                           <div class="button-inner-flex">
                             <div class="button-text-wrap">
@@ -742,27 +820,24 @@
             style="display: flex; align-items:first baseline; justify-content: space-around; margin: 5rem 0;">
             <div class="contact-form">
 
-              <form id="contactForm">
+              <form id="contactForm" novalidate>
                 <div class="form-group">
                   <label for="name">Name:</label>
-                  <input type="text" id="name" name="name" required>
-                  <div class="error" id="nameError"></div>
+                  <input type="text" id="name" name="name" autocomplete="name" aria-describedby="nameError" required>
+                  <div class="error" id="nameError" aria-live="polite"></div>
                 </div>
                 <div class="form-group">
-                  <label for="email" action="mailto:Help@topedgemediaworks.in;">Email:</label>
-                  <input type="email" id="email" name="email" required>
-                  <div class="error" id="emailError"></div>
+                  <label for="email">Email:</label>
+                  <input type="email" id="email" name="email" autocomplete="email" aria-describedby="emailError" required>
+                  <div class="error" id="emailError" aria-live="polite"></div>
                 </div>
                 <div class="form-group">
                   <label for="message">Message:</label>
-                  <textarea id="message" name="message" rows="4" required></textarea>
-                  <div class="error" id="messageError"></div>
+                  <textarea id="message" name="message" rows="4" aria-describedby="messageError" required></textarea>
+                  <div class="error" id="messageError" aria-live="polite"></div>
                 </div>
-                <button type="submit">Send</button>
-                <div id="successMessage" style="display: none; color: #4CAF50; font-weight: bold; margin-top: 1rem;">
-                  ✅ Your message has been sent successfully!
-                </div>
-
+                <button type="submit" id="contactSubmit"><span class="btn-spinner" aria-hidden="true"></span><span class="btn-label">Send</span></button>
+                <div id="formStatus" class="te-form-status" role="status" aria-live="polite" tabindex="-1"></div>
               </form>
             </div>
             <div style="width: 50%;">
@@ -787,7 +862,7 @@
                   </div>
                   <div id="w-node-a3e330fb-b5c1-6b8c-5728-e500f11027d5-f023ed76" class="contact-item">
                     <div class="text-size-regular">Phone:</div>
-                    <a href="#" data-w-id="c7e9395e-7162-94fc-2800-f7207a76ba50" class="link-button w-inline-block">
+                    <a href="tel:+918983334443" data-w-id="c7e9395e-7162-94fc-2800-f7207a76ba50" class="link-button w-inline-block">
                       <div style="
                             transform: translate3d(0px, 0%, 0px)
                               scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg)
@@ -805,7 +880,7 @@
                     <div class="text-size-small">
                       Aurangabad - Maharashtra
                     </div>
-                    <a href="https://www.google.com/maps" data-w-id="b89bad5b-19cc-4ad9-f259-415aee2bcfa8"
+                    <a href="https://www.google.com/maps/search/?api=1&query=Top+Edge+Mediaworks+Samarth+Nagar+Chhatrapati+Sambhajinagar" target="_blank" rel="noopener" data-w-id="b89bad5b-19cc-4ad9-f259-415aee2bcfa8"
                       target="_blank" class="link-button w-inline-block">
                       <div style="
                             transform: translate3d(0px, 0%, 0px)
@@ -825,25 +900,16 @@
                     Subscribe to our newsletter
                   </div>
                   <div class="spacer-medium"></div>
-                  <div class="newsletter-form-block w-form">
-                    <form id="wf-form-Newsletter-Form" name="wf-form-Newsletter-Form" data-name="Newsletter Form"
-                      method="get" class="form-text-wrapper" data-wf-page-id="664898738f1fcda8f023ed76"
-                      data-wf-element-id="a3e330fb-b5c1-6b8c-5728-e500f11027f1" aria-label="Newsletter Form">
+                  <div class="newsletter-form-block">
+                    <form id="newsletterForm" name="newsletter-form" class="form-text-wrapper" aria-label="Newsletter Form" novalidate>
                       <input class="form-input newsletter w-input" maxlength="256" name="Newsletter"
-                        data-name="Newsletter" placeholder="Your Email" type="email" id="Newsletter" required="" />
+                        placeholder="Your Email" type="email" id="Newsletter" autocomplete="email"
+                        aria-describedby="newsletterError" required />
                       <div class="newsletter-underline"></div>
-                      <input type="submit" data-wait="Please wait..." class="form-button w-button" value="Subscribe" />
+                      <input type="submit" id="newsletterSubmit" class="form-button w-button" value="Subscribe" />
                     </form>
-                    <div class="form-message-success w-form-done" tabindex="-1" role="region"
-                      aria-label="Newsletter Form success">
-                      <div>Thank you! Your submission has been received!</div>
-                    </div>
-                    <div class="form-message-error w-form-fail" tabindex="-1" role="region"
-                      aria-label="Newsletter Form failure">
-                      <div>
-                        Oops! Something went wrong while submitting the form.
-                      </div>
-                    </div>
+                    <div class="newsletter-error" id="newsletterError" aria-live="polite"></div>
+                    <div id="newsletterStatus" class="te-form-status" role="status" aria-live="polite"></div>
                   </div>
                 </div>
               </div>
@@ -870,7 +936,7 @@
             <div class="w-layout-grid footer-top-grid">
               <div id="w-node-b64be25d-a871-9f80-57b9-2f95b45de69a-b45de695" class="footer-content-block"><a href="/"
                   aria-current="page" class="brand-footer-link w-inline-block w--current">
-                  <img src="temw website/logo.png" loading="lazy" alt="Alternate Logo – Markething Webflow Template"
+                  <img decoding="async" src="temw website/logo.webp" loading="lazy" alt="Top Edge Mediaworks logo"
                     class="footer-logo" style="filter: invert(0);height: 70px;">
                 </a>
                 <div class="spacer-small"></div>
@@ -887,21 +953,21 @@
                       <div class="link-text">Home</div>
                       <div class="link-text is-hover">Home</div>
                     </div>
-                  </a><a href="./about.html" data-w-id="b64be25d-a871-9f80-57b9-2f95b45de6ad"
+                  </a><a href="/about" data-w-id="b64be25d-a871-9f80-57b9-2f95b45de6ad"
                     class="link-button w-inline-block">
                     <div class="link-wrap"
                       style="transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
                       <div class="link-text">about</div>
                       <div class="link-text is-hover">about</div>
                     </div>
-                  </a><a href="./service.html" data-w-id="b64be25d-a871-9f80-57b9-2f95b45de6b3"
+                  </a><a href="/service" data-w-id="b64be25d-a871-9f80-57b9-2f95b45de6b3"
                     class="link-button w-inline-block">
                     <div class="link-wrap"
                       style="transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
                       <div class="link-text">Services</div>
                       <div class="link-text is-hover">Services</div>
                     </div>
-                  </a><a href="./cases.html" data-w-id="b64be25d-a871-9f80-57b9-2f95b45de6b9"
+                  </a><a href="/cases" data-w-id="b64be25d-a871-9f80-57b9-2f95b45de6b9"
                     class="link-button w-inline-block">
                     <div class="link-wrap"
                       style="transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
@@ -917,14 +983,14 @@
                                     <div class="link-text is-hover">Packages</div>
                                 </div>
                             </a> -->
-                  <a href="./contact.html" data-w-id="b64be25d-a871-9f80-57b9-2f95b45de6c5"
+                  <a href="/contact" data-w-id="b64be25d-a871-9f80-57b9-2f95b45de6c5"
                     class="link-button w-inline-block">
                     <div class="link-wrap"
                       style="transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
                       <div class="link-text">Contact</div>
                       <div class="link-text is-hover">contact</div>
                     </div>
-                  </a><a href="./blog.html" data-w-id="b64be25d-a871-9f80-57b9-2f95b45de6cb"
+                  </a><a href="/blog" data-w-id="b64be25d-a871-9f80-57b9-2f95b45de6cb"
                     class="link-button w-inline-block">
                     <div class="link-wrap"
                       style="transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
@@ -932,14 +998,14 @@
                       <div class="link-text is-hover">BLOGS</div>
                     </div>
                   </a>
-                  <a href="./gallery.html" data-w-id="b64be25d-a871-9f80-57b9-2f95b45de6c5"
+                  <a href="/gallery" data-w-id="b64be25d-a871-9f80-57b9-2f95b45de6c5"
                     class="link-button w-inline-block">
                     <div class="link-wrap">
                       <div class="link-text">Gallery</div>
                       <div class="link-text is-hover">Gallery</div>
                     </div>
                   </a>
-                  <a href="./packages.html" data-w-id="b64be25d-a871-9f80-57b9-2f95b45de6c5"
+                  <a href="/packages" data-w-id="b64be25d-a871-9f80-57b9-2f95b45de6c5"
                     class="link-button w-inline-block">
                     <div class="link-wrap">
                       <div class="link-text">Packages</div>
@@ -1013,59 +1079,161 @@
     type="text/javascript"></script>
 
   <script>
-    document.getElementById('contactForm').addEventListener('submit', function (e) {
-      e.preventDefault();
+    (function () {
+      var SERVICE_ID = "service_ec0llj1";
+      var TEMPLATE_ID = "template_xsrll6a";
+      var FALLBACK_EMAIL = "help@topedgemediaworks.in";
+      var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-      // Reset errors
-      document.getElementById('nameError').textContent = '';
-      document.getElementById('emailError').textContent = '';
-      document.getElementById('messageError').textContent = '';
-
-      const name = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const message = document.getElementById('message').value.trim();
-
-      let isValid = true;
-
-      if (!name) {
-        document.getElementById('nameError').textContent = 'Name is required';
-        isValid = false;
+      function showStatus(el, type, html) {
+        el.className = "te-form-status is-visible " + (type === "success" ? "is-success" : "is-error");
+        el.innerHTML = html;
       }
 
-      if (!email) {
-        document.getElementById('emailError').textContent = 'Email is required';
-        isValid = false;
-      } else if (!/\S+@\S+\.\S+/.test(email)) {
-        document.getElementById('emailError').textContent = 'Email is invalid';
-        isValid = false;
+      function hideStatus(el) {
+        el.className = "te-form-status";
+        el.innerHTML = "";
       }
 
-      if (!message) {
-        document.getElementById('messageError').textContent = 'Message is required';
-        isValid = false;
+      function failureHtml() {
+        return "Sorry, your message didn't go through. Please try again in a minute, or email us at " +
+          '<a href="mailto:' + FALLBACK_EMAIL + '">' + FALLBACK_EMAIL + "</a>.";
       }
 
-      if (!isValid) return;
+      function send(params) {
+        if (typeof emailjs === "undefined" || !emailjs.send) {
+          return Promise.reject(new Error("EmailJS not loaded"));
+        }
+        return emailjs.send(SERVICE_ID, TEMPLATE_ID, params);
+      }
 
-      emailjs.send("service_ec0llj1", "template_xsrll6a", {
-        name: name,
-        email: email,
-        message: message
-      })
-        .then(function () {
-          document.getElementById("successMessage").style.display = "block";
-          if (typeof fbq === 'function') fbq('track', 'Lead');
-          document.getElementById("contactForm").reset();
-          // Auto-hide after 5 seconds
-          setTimeout(() => {
-            document.getElementById("successMessage").style.display = "none";
-          }, 5000);
-        }).catch(function (error) {
-          document.getElementById("successMessage").style.display = "none";
-          alert("Failed to send message. Please try again.");
-          console.log("EmailJS error:", error);
+      // Contact form
+      var form = document.getElementById("contactForm");
+      if (form) {
+        var btn = document.getElementById("contactSubmit");
+        var label = btn.querySelector(".btn-label");
+        var status = document.getElementById("formStatus");
+        var fields = {
+          name: { input: document.getElementById("name"), error: document.getElementById("nameError") },
+          email: { input: document.getElementById("email"), error: document.getElementById("emailError") },
+          message: { input: document.getElementById("message"), error: document.getElementById("messageError") }
+        };
+        var sending = false;
+        var hideTimer = null;
+
+        function setError(key, text) {
+          var f = fields[key];
+          f.error.textContent = text || "";
+          f.input.closest(".form-group").classList.toggle("has-error", !!text);
+          if (text) f.input.setAttribute("aria-invalid", "true");
+          else f.input.removeAttribute("aria-invalid");
+        }
+
+        function validate() {
+          var name = fields.name.input.value.trim();
+          var email = fields.email.input.value.trim();
+          var message = fields.message.input.value.trim();
+          var first = null;
+
+          if (!name) { setError("name", "Please enter your name."); first = first || "name"; }
+          else setError("name", "");
+
+          if (!email) { setError("email", "Please enter your email address."); first = first || "email"; }
+          else if (!EMAIL_RE.test(email)) { setError("email", "That email address doesn't look right."); first = first || "email"; }
+          else setError("email", "");
+
+          if (!message) { setError("message", "Please tell us a little about what you need."); first = first || "message"; }
+          else setError("message", "");
+
+          if (first) fields[first].input.focus();
+          return first ? null : { name: name, email: email, message: message };
+        }
+
+        Object.keys(fields).forEach(function (key) {
+          fields[key].input.addEventListener("input", function () {
+            if (fields[key].error.textContent) setError(key, "");
+          });
         });
-    });
+
+        function setLoading(on) {
+          sending = on;
+          btn.disabled = on;
+          btn.classList.toggle("is-loading", on);
+          btn.setAttribute("aria-busy", on ? "true" : "false");
+          label.textContent = on ? "Sending..." : "Send";
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (sending) return;
+          clearTimeout(hideTimer);
+          hideStatus(status);
+
+          var data = validate();
+          if (!data) return;
+
+          setLoading(true);
+          send(data)
+            .then(function () {
+              if (typeof fbq === "function") fbq("track", "Lead");
+              form.reset();
+              showStatus(status, "success", "Thank you! Your message has been sent. We'll get back to you within one working day.");
+              hideTimer = setTimeout(function () { hideStatus(status); }, 10000);
+            })
+            .catch(function (error) {
+              showStatus(status, "error", failureHtml());
+              if (window.console) console.warn("Contact form send failed:", error);
+            })
+            .then(function () {
+              setLoading(false);
+              status.focus({ preventScroll: true });
+            });
+        });
+      }
+
+      // Newsletter form
+      var nl = document.getElementById("newsletterForm");
+      if (nl) {
+        var nlInput = document.getElementById("Newsletter");
+        var nlBtn = document.getElementById("newsletterSubmit");
+        var nlError = document.getElementById("newsletterError");
+        var nlStatus = document.getElementById("newsletterStatus");
+        var nlSending = false;
+
+        nlInput.addEventListener("input", function () { nlError.textContent = ""; nlInput.removeAttribute("aria-invalid"); });
+
+        nl.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (nlSending) return;
+          hideStatus(nlStatus);
+          var email = nlInput.value.trim();
+          if (!email || !EMAIL_RE.test(email)) {
+            nlError.textContent = email ? "That email address doesn't look right." : "Please enter your email address.";
+            nlInput.setAttribute("aria-invalid", "true");
+            nlInput.focus();
+            return;
+          }
+          nlError.textContent = "";
+          nlSending = true;
+          nlBtn.disabled = true;
+          nlBtn.value = "Please wait...";
+          send({ name: "Newsletter subscriber", email: email, message: "Please add " + email + " to the Top Edge Mediaworks newsletter." })
+            .then(function () {
+              nl.reset();
+              showStatus(nlStatus, "success", "You're subscribed. Thank you!");
+            })
+            .catch(function (error) {
+              showStatus(nlStatus, "error", failureHtml());
+              if (window.console) console.warn("Newsletter send failed:", error);
+            })
+            .then(function () {
+              nlSending = false;
+              nlBtn.disabled = false;
+              nlBtn.value = "Subscribe";
+            });
+        });
+      }
+    })();
   </script>
 
 

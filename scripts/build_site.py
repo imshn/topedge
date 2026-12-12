@@ -30,6 +30,8 @@ BRAND = "Top Edge MediaWorks"
 SITE_NAME = "Top Edge Mediaworks - Brand Management"  # the name the client wants shown in Google
 PHONE = "+918983334443"
 LOCAL_SLUG = "digital-marketing-agency-aurangabad"
+# Public profiles of the business (Instagram and Facebook found on the web; confirm with the client).
+SAME_AS = ["https://www.instagram.com/topedgemediaworks/", "https://www.facebook.com/61566788466674"]
 ICON_LINKS = """
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
@@ -89,24 +91,24 @@ PAGES = {
     "index.html": ("Top Edge Mediaworks - Brand Management | Digital Marketing Agency in Aurangabad",
                    "Brand management and digital marketing agency in Aurangabad (Chhatrapati Sambhajinagar): SEO, Google and Meta ads, social media and AI content.",
                    "/"),
-    "about.html": ("About Top Edge MediaWorks | Digital Marketing Agency in Aurangabad", None, "/about.html"),
-    "service.html": ("Digital Marketing Services: SEO, Google Ads, Social Media, AI | Top Edge MediaWorks", None, "/service.html"),
-    "packages.html": ("Digital Marketing Packages: SEO, Ads, Content, Social Media | Top Edge MediaWorks", None, "/packages.html"),
-    "cases.html": ("Case Studies: Digital Marketing Results | Top Edge MediaWorks", None, "/cases.html"),
+    "about.html": ("About Top Edge MediaWorks | Digital Marketing Agency in Aurangabad", None, "/about"),
+    "service.html": ("Digital Marketing Services: SEO, Google Ads, Social Media, AI | Top Edge MediaWorks", None, "/service"),
+    "packages.html": ("Digital Marketing Packages: SEO, Ads, Content, Social Media | Top Edge MediaWorks", None, "/packages"),
+    "cases.html": ("Case Studies: Digital Marketing Results | Top Edge MediaWorks", None, "/cases"),
     "cases-details-1.html": ("Jaju's Professional Academy Case Study | Top Edge MediaWorks",
                              "How Top Edge MediaWorks helped Jaju's Professional Academy in Aurangabad boost enrollments with digital marketing.",
-                             "/cases-details-1.html"),
+                             "/cases-details-1"),
     "cases-details-2.html": ("Hair Transplant & Cosmetic Clinic Case Study | Top Edge MediaWorks",
                              "How Top Edge MediaWorks helped a hair transplant and cosmetic clinic reach more patients through digital marketing.",
-                             "/cases-details-2.html"),
+                             "/cases-details-2"),
     "cases-details-3.html": ("Karwa Constructions Case Study | Top Edge MediaWorks",
                              "How Top Edge MediaWorks grew Karwa Constructions' online presence and enquiries with digital marketing.",
-                             "/cases-details-3.html"),
+                             "/cases-details-3"),
     "cases-details-4.html": ("Bakers Lounge Case Study | Top Edge MediaWorks",
                              "How Top Edge MediaWorks helped Bakers Lounge, a food business, grow through social media and digital marketing.",
-                             "/cases-details-4.html"),
-    "gallery.html": ("Creative Work Gallery | Top Edge MediaWorks", None, "/gallery.html"),
-    "contact.html": ("Contact Top Edge MediaWorks | Free Digital Marketing Consultation", None, "/contact.html"),
+                             "/cases-details-4"),
+    "gallery.html": ("Creative Work Gallery | Top Edge MediaWorks", None, "/gallery"),
+    "contact.html": ("Contact Top Edge MediaWorks | Free Digital Marketing Consultation", None, "/contact"),
     "blog.html": ("Digital Marketing Blog: SEO, Ads & Growth Tips | Top Edge MediaWorks",
                   "Practical guides on SEO, Google Ads, Meta Ads, social media and AI content for businesses in Aurangabad and across India.",
                   "/blog"),
@@ -382,7 +384,7 @@ def build_posts():
 {body_html}
           <div class="blog-cta">
             <p><strong>Want help putting this into practice?</strong></p>
-            <p><a href="/contact.html">Book a free consultation &rarr;</a></p>
+            <p><a href="/contact">Book a free consultation &rarr;</a></p>
           </div>
         </article>
       </div>
@@ -449,9 +451,9 @@ def clean_pages():
 
 
 def build_sitemap(index):
-    urls = [("/", "1.0"), ("/about.html", "0.9"), ("/service.html", "0.9"), ("/packages.html", "0.9"),
-            ("/cases.html", "0.8")] + [(f"/cases-details-{i}.html", "0.8") for i in range(1, 5)] + [
-            ("/contact.html", "0.8"), ("/gallery.html", "0.7"), ("/" + LOCAL_SLUG, "0.9"), ("/blog", "0.8")]
+    urls = [("/", "1.0"), ("/about", "0.9"), ("/service", "0.9"), ("/packages", "0.9"),
+            ("/cases", "0.8")] + [(f"/cases-details-{i}", "0.8") for i in range(1, 5)] + [
+            ("/contact", "0.8"), ("/gallery", "0.7"), ("/" + LOCAL_SLUG, "0.9"), ("/blog", "0.8")]
     urls += [(f"/blog/{slug}", "0.7") for slug, *_ in index]
     body = "\n".join(f"  <url>\n    <loc>{SITE}{u}</loc>\n    <priority>{pr}</priority>\n  </url>" for u, pr in urls)
     (ROOT / "sitemap.xml").write_text(
@@ -490,12 +492,20 @@ def business_schema():
         "image": OG_IMAGE,
         "telephone": PHONE,
         "email": "help@topedgemediaworks.in",
-        "address": {"@type": "PostalAddress", "addressLocality": "Chhatrapati Sambhajinagar (Aurangabad)",
+        "address": {"@type": "PostalAddress", "streetAddress": "Samarth Nagar",
+                    "addressLocality": "Chhatrapati Sambhajinagar (Aurangabad)",
                     "addressRegion": "Maharashtra", "addressCountry": "IN"},
+        "foundingDate": "2018",
+        "founder": {"@type": "Person", "@id": SITE + "/about#suyog-rathi", "name": "Suyog Rathi",
+                    "jobTitle": "Founder", "image": SITE + "/suyog.jpg"},
+        "sameAs": SAME_AS,
+        "contactPoint": {"@type": "ContactPoint", "telephone": PHONE, "email": "help@topedgemediaworks.in",
+                         "contactType": "sales", "areaServed": "IN", "availableLanguage": ["en", "hi", "mr"]},
         "areaServed": [{"@type": "City", "name": "Chhatrapati Sambhajinagar"}, {"@type": "City", "name": "Aurangabad"},
                        {"@type": "Country", "name": "India"}],
         "knowsAbout": ["Digital marketing", "Performance marketing", "Search engine optimisation",
-                       "Google Ads", "Meta Ads", "Social media marketing", "Brand management"],
+                       "Google Ads", "Meta Ads", "Social media marketing", "Brand management",
+                       "Website development", "Print and outdoor advertising", "AI content creation"],
     }
 
 
@@ -571,12 +581,12 @@ def build_local_page(before, after):
             <li><strong>Report and improve:</strong> regular reports on leads and cost, and changes every week based on results.</li>
           </ol>
           <h2>Our work</h2>
-          <p>See results for local businesses in our <a href="/cases.html">case studies</a>, and practical guides on our <a href="/blog">blog</a>, such as <a href="/blog/google-ads-vs-meta-ads">Google Ads vs Meta Ads</a> and <a href="/blog/seo-vs-ppc">SEO vs PPC</a>.</p>
+          <p>See results for local businesses in our <a href="/cases">case studies</a>, and practical guides on our <a href="/blog">blog</a>, such as <a href="/blog/google-ads-vs-meta-ads">Google Ads vs Meta Ads</a> and <a href="/blog/seo-vs-ppc">SEO vs PPC</a>.</p>
           <h2>Questions</h2>
 {faq_html}
           <div class="blog-cta">
             <p><strong>Grow your business in Chhatrapati Sambhajinagar</strong></p>
-            <p><a href="/contact.html">Book a free consultation &rarr;</a> &nbsp;or&nbsp; <a href="https://wa.me/{PHONE.lstrip('+')}">message us on WhatsApp</a></p>
+            <p><a href="/contact">Book a free consultation &rarr;</a> &nbsp;or&nbsp; <a href="https://wa.me/{PHONE.lstrip('+')}">message us on WhatsApp</a></p>
           </div>
         </article>
       </div>
@@ -604,4 +614,6 @@ if __name__ == "__main__":
     clean_pages()
     local_seo(before, after)
     build_sitemap(index)
+    import seo_pass
+    seo_pass.run(index, before, after)
     print(f"Built {len(index)} posts, blog index, sitemap; cleaned {len(PAGES) - 1} pages.")
