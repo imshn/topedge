@@ -689,7 +689,7 @@ def write_llms(index):
 > Top Edge Mediaworks (Top Edge MediaWorks) is a brand management and digital marketing agency in Aurangabad (Chhatrapati Sambhajinagar), Maharashtra, India. Founded by Suyog Rathi in 2018, it runs performance marketing, SEO, social media, content, branding, websites, AI content and print and outdoor advertising for businesses across India.
 
 ## Key facts
-- Name: Top Edge Mediaworks (also written Top Edge MediaWorks); Google site name: Top Edge Mediaworks - Brand Management
+- Name: Top Edge Mediaworks (also written Top Edge MediaWorks); Google site name: Top Edge Mediaworks - Digital Marketing Agency
 - Type: Digital marketing, advertising and brand management agency
 - Founded: 2018, by Suyog Rathi (founder)
 - Location: Samarth Nagar, Aurangabad (Chhatrapati Sambhajinagar), Maharashtra, India
