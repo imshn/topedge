@@ -1,0 +1,7 @@
+# Files that should not be served on the live site
+scripts/
+blogs/
+*.md
+DEPLOYMENT_CHECKLIST.txt
+vercel-deploy.log
+temw website/*.csv
