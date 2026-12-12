@@ -44,10 +44,66 @@ MAIN_PAGES = ["index", "about", "service", "packages", "cases", "cases-details-1
 
 CITY_PAGES = [
     {
+        "slug": "performance-marketing-agency-chhatrapati-sambhajinagar",
+        "h1": "Performance marketing agency in Chhatrapati Sambhajinagar (Aurangabad)",
+        "title": "Performance Marketing Agency in Chh. Sambhajinagar, Aurangabad | Top Edge Mediaworks",
+        "desc": "Performance marketing agency in Chh. Sambhajinagar (Aurangabad): Google Ads, Meta Ads and YouTube campaigns built around leads, sales and cost per lead.",
+        "service": "Performance marketing (Google Ads and Meta Ads)",
+        "answer": "Top Edge Mediaworks is a performance marketing agency in Chhatrapati Sambhajinagar (Aurangabad). We plan and run Google Ads, Meta Ads (Facebook and Instagram) and YouTube campaigns that are measured on enquiries, sales and cost per lead, not on likes or impressions.",
+        "intro": "Performance marketing means every rupee of ad spend is tied to a result you can count: a call, a WhatsApp message, a form or a sale. We set up the tracking first, so you can see exactly what each campaign brings in, then improve the campaigns every week.",
+        "included": [
+            ("Google Ads", "Search, Performance Max, Display and YouTube campaigns that reach people in Chhatrapati Sambhajinagar who are already looking for what you sell."),
+            ("Meta Ads", "Facebook and Instagram campaigns for leads, sales, store visits and WhatsApp messages, with audiences built around your best customers."),
+            ("Conversion tracking", "Google Analytics, Google Ads conversions and Meta Pixel set up properly, so every enquiry is counted and the ad platforms learn who converts."),
+            ("Landing pages", "Fast pages built for one goal, so the clicks you pay for turn into enquiries."),
+            ("Creative and AI ad content", "Ad images, videos, reels and AI-generated creative, tested every week to find what brings the cheapest leads."),
+            ("Reporting", "Clear reports on spend, leads, cost per lead and sales, with what we changed and why."),
+        ],
+        "faq": [
+            ("What is performance marketing?",
+             "Performance marketing is advertising that is planned, paid for and judged by measurable results such as leads, calls and sales. Google Ads and Meta Ads are the most common channels."),
+            ("How much should a business in Chhatrapati Sambhajinagar spend on ads?",
+             "It depends on your industry, your competition and how many leads you need. We recommend a starting budget after a free consultation, then scale what works."),
+            ("How soon will performance marketing bring leads?",
+             "Campaigns usually start bringing enquiries within the first one to two weeks after they go live. Results improve over the following weeks as we test ads and audiences."),
+            ("Google Ads or Meta Ads: which is better?",
+             "Google Ads reaches people already searching for your service, while Meta Ads helps people discover you on Facebook and Instagram. Most businesses get the best results from both. Read our guide on Google Ads vs Meta Ads for more."),
+        ],
+        "related": ["ai-marketing-agency-chhatrapati-sambhajinagar", "website-development-company-aurangabad"],
+    },
+    {
+        "slug": "ai-marketing-agency-chhatrapati-sambhajinagar",
+        "h1": "AI marketing and AI content agency in Chhatrapati Sambhajinagar (Aurangabad)",
+        "title": "AI Marketing Agency in Chh. Sambhajinagar: AI Ads, Video & CGI | Top Edge Mediaworks",
+        "desc": "AI marketing agency in Chh. Sambhajinagar (Aurangabad): AI ad creatives, AI product photos, AI video, CGI ads and 3D visuals for brands across India.",
+        "service": "AI marketing and AI content creation",
+        "answer": "Top Edge Mediaworks is an AI marketing agency in Chhatrapati Sambhajinagar (Aurangabad). We use AI to create ad creatives, product photos, videos, CGI ads and 3D visuals faster and at lower cost than traditional shoots, and we run them in performance marketing campaigns.",
+        "intro": "AI lets a local brand produce the kind of creative that used to need a studio and a large budget. We combine AI tools with our own design and editing team, so the result looks like your brand and is ready for Instagram, Facebook, YouTube and Google Ads.",
+        "included": [
+            ("AI ad creatives", "Many versions of an ad in different styles and formats, so campaigns can test more ideas and find winners faster."),
+            ("AI product photography", "Product photos in new settings, seasons and styles without a new photo shoot."),
+            ("AI video and reels", "Short videos, reels and explainers made with AI and finished by our editors."),
+            ("CGI ads", "Eye-catching CGI and 3D-style ads that stop people scrolling."),
+            ("AI 3D modeling", "3D product views for e-commerce and catalogues."),
+            ("AI in performance marketing", "AI creative tested inside Google Ads and Meta Ads campaigns, measured on leads and sales."),
+        ],
+        "faq": [
+            ("What is AI marketing?",
+             "AI marketing uses artificial intelligence tools to create content, test ads and improve campaigns. For most businesses it means more ad creative, made faster and for less, and quicker learning about what works."),
+            ("Will AI content look fake?",
+             "Not when it is done carefully. Our designers and editors review and finish every piece so it matches your brand and looks natural."),
+            ("Can you make AI videos and CGI ads for my brand?",
+             "Yes. We create AI videos, reels and CGI ads for brands in Chhatrapati Sambhajinagar and across India."),
+            ("Is AI content cheaper than a photo or video shoot?",
+             "Usually yes, especially when you need many versions for ads or social media. For some work a real shoot is still better, and we will tell you which suits your goal."),
+        ],
+        "related": ["performance-marketing-agency-chhatrapati-sambhajinagar", "social-media-marketing-agency-aurangabad"],
+    },
+    {
         "slug": "website-development-company-aurangabad",
-        "h1": "Website development company in Aurangabad",
-        "title": "Website Development & Web Design Company in Aurangabad | Top Edge Mediaworks",
-        "desc": "Website design and development in Aurangabad (Chhatrapati Sambhajinagar): fast, mobile-first business websites and landing pages built to bring enquiries.",
+        "h1": "Website development company in Chhatrapati Sambhajinagar (Aurangabad)",
+        "title": "Website Development Company in Chh. Sambhajinagar, Aurangabad | Top Edge Mediaworks",
+        "desc": "Website development company in Chh. Sambhajinagar (Aurangabad): fast, mobile-first business websites, landing pages and custom software built to bring enquiries.",
         "service": "Website design and development",
         "answer": "Top Edge Mediaworks designs and builds business websites and landing pages in Aurangabad (Chhatrapati Sambhajinagar). Every site is mobile-first, fast, set up for Google and built to turn visitors into calls, WhatsApp messages and enquiries.",
         "intro": "Your website is where every ad, post and Google search ends up. If it is slow, hard to use on a phone or unclear about what you offer, people leave and call someone else. We build websites that load quickly, explain your business in seconds and make it easy to get in touch.",
@@ -72,8 +128,8 @@ CITY_PAGES = [
     },
     {
         "slug": "seo-company-aurangabad",
-        "h1": "SEO company in Aurangabad",
-        "title": "SEO Company in Aurangabad: Local SEO & Google Business Profile | Top Edge Mediaworks",
+        "h1": "SEO company in Chhatrapati Sambhajinagar (Aurangabad)",
+        "title": "SEO Company in Chh. Sambhajinagar, Aurangabad: Local SEO | Top Edge Mediaworks",
         "desc": "SEO services in Aurangabad (Chhatrapati Sambhajinagar): local SEO, Google Business Profile, website SEO and content that brings customers from Google.",
         "service": "Search engine optimisation (SEO)",
         "answer": "Top Edge Mediaworks is an SEO company in Aurangabad (Chhatrapati Sambhajinagar). We help local businesses show up on Google Search and Google Maps through website SEO, Google Business Profile optimisation, reviews, local listings and helpful content.",
@@ -100,8 +156,8 @@ CITY_PAGES = [
     },
     {
         "slug": "social-media-marketing-agency-aurangabad",
-        "h1": "Social media marketing agency in Aurangabad",
-        "title": "Social Media Marketing Agency in Aurangabad | Top Edge Mediaworks",
+        "h1": "Social media marketing agency in Chhatrapati Sambhajinagar (Aurangabad)",
+        "title": "Social Media Marketing Agency in Chh. Sambhajinagar, Aurangabad | Top Edge Mediaworks",
         "desc": "Social media marketing in Aurangabad (Chhatrapati Sambhajinagar): content calendars, reels, posts and Meta ads for Instagram, Facebook and LinkedIn.",
         "service": "Social media marketing and management",
         "answer": "Top Edge Mediaworks is a social media marketing agency in Aurangabad (Chhatrapati Sambhajinagar). We plan, create and post content for Instagram, Facebook and LinkedIn, manage your community and run Meta ads that turn followers into enquiries.",
@@ -128,8 +184,8 @@ CITY_PAGES = [
     },
     {
         "slug": "advertising-agency-aurangabad",
-        "h1": "Advertising agency in Aurangabad",
-        "title": "Advertising Agency in Aurangabad: Digital, Print & Outdoor | Top Edge Mediaworks",
+        "h1": "Advertising agency in Chhatrapati Sambhajinagar (Aurangabad)",
+        "title": "Advertising Agency in Chh. Sambhajinagar, Aurangabad: Digital, Print & Outdoor",
         "desc": "Advertising agency in Aurangabad (Chhatrapati Sambhajinagar) for Google Ads, Meta Ads, newspaper, hoardings, standees, rickshaw, radio and TV advertising.",
         "service": "Digital, print and outdoor advertising",
         "answer": "Top Edge Mediaworks is an advertising agency in Aurangabad (Chhatrapati Sambhajinagar) that plans and runs both digital and traditional advertising: Google Ads and Meta Ads, plus newspaper ads, inserts, standees, banners, hoardings, rickshaw ads, radio and TV.",
@@ -157,11 +213,13 @@ CITY_PAGES = [
 ]
 
 CITY_LINK_NAMES = {
-    "digital-marketing-agency-aurangabad": "Digital marketing agency in Aurangabad",
-    "website-development-company-aurangabad": "Website development company in Aurangabad",
-    "seo-company-aurangabad": "SEO company in Aurangabad",
-    "social-media-marketing-agency-aurangabad": "Social media marketing agency in Aurangabad",
-    "advertising-agency-aurangabad": "Advertising agency in Aurangabad",
+    "performance-marketing-agency-chhatrapati-sambhajinagar": "Performance marketing agency in Chh. Sambhajinagar",
+    "ai-marketing-agency-chhatrapati-sambhajinagar": "AI marketing agency in Chh. Sambhajinagar",
+    "website-development-company-aurangabad": "Website development company in Chh. Sambhajinagar",
+    "digital-marketing-agency-aurangabad": "Digital marketing agency in Chh. Sambhajinagar (Aurangabad)",
+    "seo-company-aurangabad": "SEO company in Chh. Sambhajinagar",
+    "social-media-marketing-agency-aurangabad": "Social media marketing agency in Chh. Sambhajinagar",
+    "advertising-agency-aurangabad": "Advertising agency in Chh. Sambhajinagar",
 }
 
 
@@ -233,6 +291,8 @@ HOME_FAQ = [
      "We are based in Samarth Nagar, Aurangabad (Chhatrapati Sambhajinagar), Maharashtra, and work with businesses across India. The agency was founded by Suyog Rathi in 2018."),
     ("Which businesses do you work with?",
      "Local and growing businesses, including coaching institutes, clinics, builders and real estate, restaurants, bakeries and retail. Our case studies include Jaju's Professional Academy, Karwa Constructions and Baker's Lounge."),
+    ("Do you offer AI marketing, performance marketing and website development in Chhatrapati Sambhajinagar?",
+     "Yes. These are our three core services in Chh. Sambhajinagar (Aurangabad): AI ad creatives and content, performance marketing on Google Ads and Meta Ads, and website development."),
     ("How much does digital marketing cost?",
      "It depends on the services and your ad budget. We offer Starter, Growth and Premium plans and give a clear quote after a free consultation."),
     ("How quickly will I see results?",
@@ -242,13 +302,13 @@ HOME_FAQ = [
 ]
 
 SERVICES = [
-    ("Performance marketing", "Google Ads and Facebook and Instagram ads built around enquiries and sales. We set up conversion tracking, test new ads every week and report on leads and cost per lead.", "digital-marketing-agency-aurangabad"),
+    ("Performance marketing", "Google Ads and Facebook and Instagram ads built around enquiries and sales. We set up conversion tracking, test new ads every week and report on leads and cost per lead.", "performance-marketing-agency-chhatrapati-sambhajinagar"),
     ("SEO and local search", "Website SEO, Google Business Profile optimisation, reviews and local listings, so customers find you on Google Search and Google Maps.", "seo-company-aurangabad"),
     ("Social media management", "Content calendars, posts, reels, stories and community management for Instagram, Facebook and LinkedIn.", "social-media-marketing-agency-aurangabad"),
     ("Content and video production", "Blog writing, copywriting, photography, video and reels that inform and persuade your audience.", None),
     ("Brand strategy and design", "Logo design, brand identity, brand messaging and market positioning, so your business looks and sounds like one brand everywhere.", None),
     ("Website and software development", "Fast, mobile-first websites, landing pages and custom software built to turn visitors into customers.", "website-development-company-aurangabad"),
-    ("AI content creation", "AI product photos, AI video and 3D visuals that cut production time and cost for campaigns and e-commerce.", None),
+    ("AI content creation", "AI product photos, AI video and 3D visuals that cut production time and cost for campaigns and e-commerce.", "ai-marketing-agency-chhatrapati-sambhajinagar"),
     ("Print and outdoor advertising", "Newspaper ads and inserts, standees, banners, hoardings, rickshaw advertising, radio and TV.", "advertising-agency-aurangabad"),
     ("Influencer marketing", "Partnerships with creators who suit your brand, planned and measured like any other campaign.", None),
 ]
@@ -350,7 +410,7 @@ def city_links_section():
           <div class="padding-global">
             <div class="container-large">
               <div class="padding-section-small te-city-links" style="max-width: 52rem;">
-                <h2 style="{SECTION_STYLE}">Our services in Aurangabad</h2>
+                <h2 style="{SECTION_STYLE}">Our services in Chhatrapati Sambhajinagar (Aurangabad)</h2>
                 <ul style="{P_STYLE}">
 {links}
                 </ul>
@@ -424,6 +484,36 @@ def update_about(s):
 def update_contact(s):
     schema = B.ld(page_schema("ContactPage", "Contact Top Edge Mediaworks", "/contact")) + B.ld(B.business_schema())
     return put_head_block(s, "schema", schema)
+
+
+POST_SERVICE = {
+    "google-ads-vs-meta-ads": "performance-marketing-agency-chhatrapati-sambhajinagar",
+    "how-to-start-google-ads": "performance-marketing-agency-chhatrapati-sambhajinagar",
+    "meta-ads-tutorial": "performance-marketing-agency-chhatrapati-sambhajinagar",
+    "performance-marketing-roi": "performance-marketing-agency-chhatrapati-sambhajinagar",
+    "lead-generation-funnel": "performance-marketing-agency-chhatrapati-sambhajinagar",
+    "seo-vs-ppc": "seo-company-aurangabad",
+    "seo-checklist-2026": "seo-company-aurangabad",
+    "ai-image-generation": "ai-marketing-agency-chhatrapati-sambhajinagar",
+    "ai-video-generation": "ai-marketing-agency-chhatrapati-sambhajinagar",
+    "ai-3d-modeling-ecommerce": "ai-marketing-agency-chhatrapati-sambhajinagar",
+    "video-content-without-budget": "ai-marketing-agency-chhatrapati-sambhajinagar",
+    "website-vs-mobile-app": "website-development-company-aurangabad",
+    "social-media-strategy-2026": "social-media-marketing-agency-aurangabad",
+    "influencer-marketing-roi": "social-media-marketing-agency-aurangabad",
+    "best-agency-aurangabad": "digital-marketing-agency-aurangabad",
+}
+
+
+def add_service_link(s, slug):
+    target = POST_SERVICE.get(slug)
+    s = re.sub(r"\s*<!-- build:svc -->.*?<!-- /build:svc -->", "", s, flags=re.S)
+    if not target:
+        return s
+    block = (f'\n          <!-- build:svc --><p>Want this done for your business? See our '
+             f'<a href="/{target}">{CITY_LINK_NAMES[target]}</a> page.</p><!-- /build:svc -->')
+    i = s.find('<div class="blog-cta">')
+    return s if i == -1 else s[:i] + block.lstrip("\n") + "\n          " + s[i:]
 
 
 def update_blog_posts(s):
@@ -648,7 +738,7 @@ def run(index, before, after):
 
     for slug, *_ in index:
         p = ROOT / f"blog-{slug}.html"
-        p.write_text(update_blog_posts(p.read_text(encoding="utf-8")), encoding="utf-8")
+        p.write_text(add_service_link(update_blog_posts(p.read_text(encoding="utf-8")), slug), encoding="utf-8")
 
     # Website entity on the home page gets an @id the other pages can point to.
     p = ROOT / "index.html"
