@@ -235,43 +235,69 @@ def parse_post(path):
     return title, desc, reading, html_body
 
 
-def cover_svg(title, category, path):
-    """Branded cover. Text sits in the centre so it survives the card's crop."""
-    words, lines, cur = title.split(), [], ""
-    for w in words:
-        if len(cur) + len(w) + 1 > 30:
-            lines.append(cur)
-            cur = w
-        else:
-            cur = f"{cur} {w}".strip()
-    lines.append(cur)
-    lines = lines[:4]
-    y0 = 212 - (len(lines) - 1) * 16
-    text = "".join(
-        f'<text x="332" y="{y0 + i * 32}" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">{esc(l)}</text>'
-        for i, l in enumerate(lines)
-    )
-    pill_w = 24 + len(category) * 9
-    pill_y = y0 - 64
+# Short cover label and colour per post, so covers vary and don't repeat the title.
+COVERS = {
+    "google-ads-vs-meta-ads": ("GOOGLE", "vs META", "#e56f40"),
+    "how-to-start-google-ads": ("GOOGLE ADS", "101", "#f2a33a"),
+    "ai-image-generation": ("AI", "IMAGES", "#9b6bff"),
+    "best-agency-aurangabad": ("PICK AN", "AGENCY", "#3fb6a8"),
+    "seo-vs-ppc": ("SEO", "vs PPC", "#4c8dff"),
+    "ai-video-generation": ("AI", "VIDEO", "#d65cff"),
+    "meta-ads-tutorial": ("META", "ADS", "#3b82f6"),
+    "performance-marketing-roi": ("ROI", "", "#22c55e"),
+    "seo-checklist-2026": ("SEO", "CHECKLIST", "#06b6d4"),
+    "influencer-marketing-roi": ("CREATORS", "", "#ec4899"),
+    "ai-3d-modeling-ecommerce": ("AI", "3D", "#8b5cf6"),
+    "social-media-strategy-2026": ("SOCIAL", "PLAN", "#f43f5e"),
+    "lead-generation-funnel": ("LEAD", "FUNNEL", "#eab308"),
+    "website-vs-mobile-app": ("WEB", "vs APP", "#14b8a6"),
+    "video-content-without-budget": ("LOW-COST", "VIDEO", "#fb923c"),
+}
+
+
+def cover_svg(slug, index, path):
+    """Abstract branded cover: a big label in the centre, a different colour and shape per post."""
+    big, small, color = COVERS[slug]
+    shapes = [
+        f'<circle cx="560" cy="70" r="150" fill="{color}" opacity=".22"/><circle cx="90" cy="360" r="110" fill="{color}" opacity=".12"/>',
+        f'<circle cx="332" cy="200" r="170" fill="none" stroke="{color}" stroke-width="2" opacity=".35"/><circle cx="332" cy="200" r="120" fill="none" stroke="{color}" stroke-width="2" opacity=".25"/>',
+        f'<rect x="440" y="-60" width="300" height="300" rx="40" transform="rotate(20 590 90)" fill="{color}" opacity=".18"/><rect x="-80" y="250" width="240" height="240" rx="40" transform="rotate(-15 40 370)" fill="{color}" opacity=".12"/>',
+        "".join(f'<line x1="{x}" y1="0" x2="{x - 200}" y2="400" stroke="{color}" stroke-width="2" opacity=".15"/>' for x in range(40, 900, 60)),
+    ]
+    size = 84 if len(big) <= 6 else 64 if len(big) <= 9 else 54
+    has_small = bool(small)
+    y_big = 205 if not has_small else 190
+    small_svg = (f'<text x="332" y="{y_big + 58}" font-size="34" font-weight="700" fill="{color}" text-anchor="middle" letter-spacing="2">{esc(small)}</text>'
+                 if has_small else "")
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="664" height="400" viewBox="0 0 664 400" font-family="Arial, Helvetica, sans-serif">
-<defs><radialGradient id="g" cx="0.5" cy="0.45" r="0.75"><stop offset="0" stop-color="#2a1a12"/><stop offset="1" stop-color="#101010"/></radialGradient></defs>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#121212"/><stop offset="1" stop-color="#1d1d1d"/></linearGradient></defs>
 <rect width="664" height="400" fill="url(#g)"/>
-<rect x="{332 - pill_w / 2}" y="{pill_y}" width="{pill_w}" height="28" rx="14" fill="#e56f40"/>
-<text x="332" y="{pill_y + 19}" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">{esc(category.upper())}</text>
-{text}
-<text x="332" y="{y0 + len(lines) * 32 + 22}" font-size="13" fill="#e56f40" font-weight="700" letter-spacing="3" text-anchor="middle">TOP EDGE MEDIAWORKS</text>
+{shapes[index % len(shapes)]}
+<text x="332" y="{y_big}" font-size="{size}" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="1">{esc(big)}</text>
+{small_svg}
 </svg>
 """
     path.write_text(svg, encoding="utf-8")
 
 
+INDEX_CSS = """
+  <style>
+    .blog-component-grid .w-dyn-item > a { display: block; height: 100%; }
+    .blog-component-grid .blog-post-image-wrapper { height: auto; aspect-ratio: 664 / 400; }
+    .blog-component-grid .blog-post-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .blog-component-grid .blog-post-title { text-transform: none; letter-spacing: 0; font-size: 1.35rem; line-height: 1.3; font-weight: 500; margin: 0; }
+    .blog-component-grid .blog-description-block p { font-size: 15px; line-height: 1.5; opacity: .75; margin: 8px 0 0; }
+    @media (max-width: 767px) { .blog-component-grid .blog-post-title { font-size: 1.15rem; } }
+  </style>"""
+
 ARTICLE_CSS = """
   <style>
     .blog-article { max-width: 46rem; margin: 0 auto; }
     .blog-article .blog-meta { opacity: .7; margin: 1rem 0 2.5rem; font-size: 1rem; }
-    .blog-article h1 { font-size: 3rem; line-height: 1.15; margin-bottom: 0; }
-    .blog-article h2 { font-size: 2rem; line-height: 1.25; margin: 2.5rem 0 1rem; }
-    .blog-article h3 { font-size: 1.4rem; line-height: 1.3; margin: 2rem 0 .75rem; }
+    .blog-article h1, .blog-article h2, .blog-article h3 { text-transform: none; letter-spacing: 0; }
+    .blog-article h1 { font-size: 2.75rem; line-height: 1.15; margin-bottom: 0; }
+    .blog-article h2 { font-size: 1.75rem; line-height: 1.25; margin: 2.5rem 0 1rem; }
+    .blog-article h3 { font-size: 1.3rem; line-height: 1.3; margin: 2rem 0 .75rem; }
     .blog-article p, .blog-article li { font-size: 1.1rem; line-height: 1.7; }
     .blog-article p { margin: 0 0 1rem; }
     .blog-article ul, .blog-article ol { margin: 0 0 1.25rem; padding-left: 1.5rem; }
@@ -284,7 +310,13 @@ ARTICLE_CSS = """
     .blog-article blockquote { border-left: 3px solid #e56f40; margin: 1.5rem 0; padding: .25rem 0 .25rem 1rem; opacity: .9; }
     .blog-cta { background: #e56f40; color: #fff; padding: 2.5rem; border-radius: 8px; text-align: center; margin-top: 3rem; }
     .blog-cta a { color: #fff; font-weight: 700; text-decoration: none; }
-    @media (max-width: 767px) { .blog-article h1 { font-size: 2.1rem; } .blog-article h2 { font-size: 1.6rem; } }
+    @media (max-width: 991px) { .blog-article { padding-top: 5rem; } }
+    @media (max-width: 767px) {
+      .blog-article h1 { font-size: 1.9rem; }
+      .blog-article h2 { font-size: 1.4rem; }
+      .blog-article h3 { font-size: 1.15rem; }
+      .blog-article p, .blog-article li { font-size: 1rem; }
+    }
   </style>"""
 
 
@@ -346,7 +378,7 @@ def build_posts():
   </div>
 </main>"""
         (ROOT / f"blog-{slug}.html").write_text(page_head + main + after, encoding="utf-8")
-        cover_svg(title, category, covers / f"{slug}.svg")
+        cover_svg(slug, len(index), covers / f"{slug}.svg")
         index.append((slug, title, desc, category))
     return index, before, after
 
@@ -363,8 +395,8 @@ def build_blog_index(index, after):
                         <div class="blog-category-tag">{esc(category)}</div>
                       </div>
                       <div class="blog-description-block">
-                        <h2 class="blog-post-title" style="font-size: inherit; margin: 0;">{esc(title)}</h2>
-                        <p style="font-size: 14px; opacity: .75; margin-top: 8px;">{esc(desc)}</p>
+                        <h2 class="blog-post-title">{esc(title)}</h2>
+                        <p>{esc(desc)}</p>
                       </div>
                     </a>
                   </div>""")
@@ -381,7 +413,7 @@ def build_blog_index(index, after):
         "blogPost": [{"@type": "BlogPosting", "headline": t, "url": f"{SITE}/blog/{sl}"} for sl, t, _, _ in index],
     }
     s = clean_head(s, title, desc, canonical,
-                   extra=ld(blog_schema) + ld(breadcrumb([("Home", "/"), ("Blog", "/blog")])))
+                   extra=ld(blog_schema) + ld(breadcrumb([("Home", "/"), ("Blog", "/blog")])) + INDEX_CSS)
     s = remove_hidden_h1(s)
     s = root_relative(s)
     (ROOT / "blog.html").write_text(s, encoding="utf-8")

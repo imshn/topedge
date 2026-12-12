@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="664" height="400" viewBox="0 0 664 400" font-family="Arial, Helvetica, sans-serif">
-<defs><radialGradient id="g" cx="0.5" cy="0.45" r="0.75"><stop offset="0" stop-color="#2a1a12"/><stop offset="1" stop-color="#101010"/></radialGradient></defs>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#121212"/><stop offset="1" stop-color="#1d1d1d"/></linearGradient></defs>
 <rect width="664" height="400" fill="url(#g)"/>
-<rect x="284.0" y="116" width="96" height="28" rx="14" fill="#e56f40"/>
-<text x="332" y="135" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">AI TOOLS</text>
-<text x="332" y="180" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">How to Use AI 3D Modeling for</text><text x="332" y="212" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">E-commerce Product</text><text x="332" y="244" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">Visualization</text>
-<text x="332" y="298" font-size="13" fill="#e56f40" font-weight="700" letter-spacing="3" text-anchor="middle">TOP EDGE MEDIAWORKS</text>
+<rect x="440" y="-60" width="300" height="300" rx="40" transform="rotate(20 590 90)" fill="#8b5cf6" opacity=".18"/><rect x="-80" y="250" width="240" height="240" rx="40" transform="rotate(-15 40 370)" fill="#8b5cf6" opacity=".12"/>
+<text x="332" y="190" font-size="84" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="1">AI</text>
+<text x="332" y="248" font-size="34" font-weight="700" fill="#8b5cf6" text-anchor="middle" letter-spacing="2">3D</text>
 </svg>
