@@ -27,6 +27,15 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.topedgemediaworks.in"
 OG_IMAGE = f"{SITE}/dd.jpeg"
 BRAND = "Top Edge MediaWorks"
+SITE_NAME = "Top Edge Mediaworks - Brand Management"  # the name the client wants shown in Google
+PHONE = "+918983334443"
+LOCAL_SLUG = "digital-marketing-agency-aurangabad"
+ICON_LINKS = """
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">"""
 
 # markdown file -> (url slug, category)
 POSTS = [
@@ -77,7 +86,9 @@ LINK_FIXES = {
 
 # Clean titles and descriptions for the main pages.
 PAGES = {
-    "index.html": ("Top Edge MediaWorks | Digital Marketing & AI Creative Agency in Aurangabad", None, "/"),
+    "index.html": ("Top Edge Mediaworks - Brand Management | Digital Marketing Agency in Aurangabad",
+                   "Brand management and digital marketing agency in Aurangabad (Chhatrapati Sambhajinagar): SEO, Google and Meta ads, social media and AI content.",
+                   "/"),
     "about.html": ("About Top Edge MediaWorks | Digital Marketing Agency in Aurangabad", None, "/about.html"),
     "service.html": ("Digital Marketing Services: SEO, Google Ads, Social Media, AI | Top Edge MediaWorks", None, "/service.html"),
     "packages.html": ("Digital Marketing Packages: SEO, Ads, Content, Social Media | Top Edge MediaWorks", None, "/packages.html"),
@@ -138,6 +149,7 @@ def clean_head(s, title, description, canonical, og_type="website", extra=""):
 
     head = re.sub(r"<meta\b[^>]*>", keep_meta, head, flags=re.S)
     head = re.sub(r'<link rel="canonical"[^>]*>', "", head)
+    head = re.sub(r'<link\b[^>]*\brel="(?:shortcut icon|icon|apple-touch-icon|manifest)"[^>]*>', "", head, flags=re.S)
     head = re.sub(r"<style>\s*:root \{\s*</style>", "", head)
 
     url = SITE + canonical
@@ -146,7 +158,7 @@ def clean_head(s, title, description, canonical, og_type="website", extra=""):
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
   <link rel="canonical" href="{url}">
-  <meta property="og:site_name" content="{BRAND}">
+  <meta property="og:site_name" content="{SITE_NAME}">
   <meta property="og:type" content="{og_type}">
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
@@ -155,7 +167,7 @@ def clean_head(s, title, description, canonical, og_type="website", extra=""):
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(description)}">
-  <meta name="twitter:image" content="{OG_IMAGE}">{extra}
+  <meta name="twitter:image" content="{OG_IMAGE}">{ICON_LINKS}{extra}
   <!-- /build:head -->
 """
     # Put the block right after <meta charset> (or at the top of <head>).
@@ -439,7 +451,7 @@ def clean_pages():
 def build_sitemap(index):
     urls = [("/", "1.0"), ("/about.html", "0.9"), ("/service.html", "0.9"), ("/packages.html", "0.9"),
             ("/cases.html", "0.8")] + [(f"/cases-details-{i}.html", "0.8") for i in range(1, 5)] + [
-            ("/contact.html", "0.8"), ("/gallery.html", "0.7"), ("/blog", "0.8")]
+            ("/contact.html", "0.8"), ("/gallery.html", "0.7"), ("/" + LOCAL_SLUG, "0.9"), ("/blog", "0.8")]
     urls += [(f"/blog/{slug}", "0.7") for slug, *_ in index]
     body = "\n".join(f"  <url>\n    <loc>{SITE}{u}</loc>\n    <priority>{pr}</priority>\n  </url>" for u, pr in urls)
     (ROOT / "sitemap.xml").write_text(
@@ -447,9 +459,149 @@ def build_sitemap(index):
         encoding="utf-8")
 
 
+# ---------- local SEO: site name, business schema, Aurangabad page ----------
+
+LOCAL_TITLE = "Digital Marketing Agency in Aurangabad (Chhatrapati Sambhajinagar)"
+LOCAL_DESC = ("Top Edge Mediaworks is a digital marketing agency in Aurangabad (Chhatrapati Sambhajinagar) "
+              "for SEO, performance marketing on Google and Meta, social media and branding.")
+
+LOCAL_FAQ = [
+    ("Where is Top Edge Mediaworks based?",
+     "We are a digital marketing and brand management agency in Aurangabad (Chhatrapati Sambhajinagar), Maharashtra, and we work with businesses across India."),
+    ("Do you run Google Ads and Meta Ads for businesses in Aurangabad?",
+     "Yes. Performance marketing is one of our core services: we plan, run and optimise Google Ads and Facebook and Instagram ads, and report on leads and cost per lead."),
+    ("Can you help my business show up on Google in Aurangabad?",
+     "Yes. Local SEO covers your website, your Google Business Profile, reviews and local listings, so people searching in Chhatrapati Sambhajinagar can find you."),
+    ("How do I get started?",
+     "Book a free consultation through our contact page or message us on WhatsApp. We look at where you are today and suggest a plan and budget."),
+]
+
+
+def business_schema():
+    return {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "@id": SITE + "/#business",
+        "name": BRAND,
+        "alternateName": SITE_NAME,
+        "description": "Brand management and digital marketing agency in Aurangabad (Chhatrapati Sambhajinagar): SEO, performance marketing on Google and Meta, social media, branding, websites and AI content.",
+        "url": SITE + "/",
+        "logo": f"{SITE}/icons/icon-512.png",
+        "image": OG_IMAGE,
+        "telephone": PHONE,
+        "email": "help@topedgemediaworks.in",
+        "address": {"@type": "PostalAddress", "addressLocality": "Chhatrapati Sambhajinagar (Aurangabad)",
+                    "addressRegion": "Maharashtra", "addressCountry": "IN"},
+        "areaServed": [{"@type": "City", "name": "Chhatrapati Sambhajinagar"}, {"@type": "City", "name": "Aurangabad"},
+                       {"@type": "Country", "name": "India"}],
+        "knowsAbout": ["Digital marketing", "Performance marketing", "Search engine optimisation",
+                       "Google Ads", "Meta Ads", "Social media marketing", "Brand management"],
+    }
+
+
+def website_schema():
+    return {"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME,
+            "alternateName": [BRAND, "topedgemediaworks.in"], "url": SITE + "/"}
+
+
+def replace_local_business(s):
+    """Swap the old LocalBusiness JSON-LD block for the current business schema."""
+    return re.sub(r'<script type="application/ld\+json">\s*\{\s*"@context": "https://schema.org",\s*"@type": "LocalBusiness".*?</script>',
+                  '<script type="application/ld+json">' + json.dumps(business_schema(), ensure_ascii=False) + "</script>",
+                  s, count=1, flags=re.S)
+
+
+HOME_SECTION = f"""        <!-- build:local -->
+        <section class="section-local-seo">
+          <div class="padding-global">
+            <div class="container-large">
+              <div class="padding-section-medium" style="max-width: 52rem;">
+                <h2 style="font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.2; text-transform: none;">Digital marketing agency in Aurangabad (Chhatrapati Sambhajinagar)</h2>
+                <p style="font-size: 1.1rem; line-height: 1.7; margin-top: 1rem;">Top Edge Mediaworks is a brand management and digital marketing agency based in Aurangabad. We help local businesses get found and get enquiries: SEO and Google Business Profile, performance marketing on Google Ads and Meta Ads, social media management, branding, websites and AI content.</p>
+                <p style="font-size: 1.1rem; line-height: 1.7;"><a href="/{LOCAL_SLUG}" style="color: #e56f40; text-decoration: underline;">See how we work with businesses in Chhatrapati Sambhajinagar &rarr;</a></p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- /build:local -->
+"""
+
+
+def add_home_section(s):
+    s = re.sub(r"\s*<!-- build:local -->.*?<!-- /build:local -->\n?", "\n", s, flags=re.S)
+    i = s.find("</main>")
+    return s[:i] + HOME_SECTION + "    " + s[i:]
+
+
+def build_local_page(before, after):
+    url = "/" + LOCAL_SLUG
+    faq = {"@context": "https://schema.org", "@type": "FAQPage",
+           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                          for q, a in LOCAL_FAQ]}
+    crumbs = breadcrumb([("Home", "/"), ("Digital marketing agency in Aurangabad", url)])
+    head = clean_head(before, f"{LOCAL_TITLE} | {BRAND}", LOCAL_DESC, url,
+                      extra=ld(business_schema()) + ld(faq) + ld(crumbs) + ARTICLE_CSS)
+    services = [
+        ("Performance marketing in Aurangabad", "Google Ads and Facebook and Instagram ads built around enquiries and sales, not just clicks. We set up tracking, test ads every week and report on leads and cost per lead."),
+        ("SEO and local search", "Website SEO, Google Business Profile setup and reviews, so people searching for your service in Chhatrapati Sambhajinagar find you first."),
+        ("Social media management", "Content calendars, posts, reels and community management for Instagram, Facebook and LinkedIn."),
+        ("Brand management and design", "Brand identity, creatives and print, so every touchpoint looks and sounds like one brand."),
+        ("Websites and landing pages", "Fast websites and landing pages built to turn visitors into enquiries."),
+        ("AI content", "AI product photos, videos and 3D visuals that cut production time and cost."),
+    ]
+    svc_html = "\n".join(f"<h3>{esc(t)}</h3>\n<p>{esc(d)}</p>" for t, d in services)
+    faq_html = "\n".join(f"<h3>{esc(q)}</h3>\n<p>{esc(a)}</p>" for q, a in LOCAL_FAQ)
+    main = f"""<main class="main-wrapper">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <article class="blog-article">
+          <p class="blog-meta"><a href="/">&larr; Home</a> &middot; Aurangabad</p>
+          <h1>{esc(LOCAL_TITLE)}</h1>
+          <p class="blog-meta">Top Edge Mediaworks &middot; Brand management and digital marketing</p>
+          <p>Looking for a digital marketing agency in Aurangabad? Top Edge Mediaworks works with businesses across Chhatrapati Sambhajinagar, from clinics and coaching institutes to builders, bakeries and retailers, to bring in more enquiries online.</p>
+          <p>We combine performance marketing, SEO and strong creative, so your ads, your website and your social media all work towards the same goal: more customers.</p>
+          <h2>What we do</h2>
+{svc_html}
+          <h2>How we work</h2>
+          <ol>
+            <li><strong>Free consultation:</strong> we look at your business, your competitors in Aurangabad and where your customers search.</li>
+            <li><strong>Plan and budget:</strong> a clear plan for ads, SEO and content, with a monthly budget that fits.</li>
+            <li><strong>Launch and track:</strong> campaigns go live with proper tracking, so every enquiry is counted.</li>
+            <li><strong>Report and improve:</strong> regular reports on leads and cost, and changes every week based on results.</li>
+          </ol>
+          <h2>Our work</h2>
+          <p>See results for local businesses in our <a href="/cases.html">case studies</a>, and practical guides on our <a href="/blog">blog</a>, such as <a href="/blog/google-ads-vs-meta-ads">Google Ads vs Meta Ads</a> and <a href="/blog/seo-vs-ppc">SEO vs PPC</a>.</p>
+          <h2>Questions</h2>
+{faq_html}
+          <div class="blog-cta">
+            <p><strong>Grow your business in Chhatrapati Sambhajinagar</strong></p>
+            <p><a href="/contact.html">Book a free consultation &rarr;</a> &nbsp;or&nbsp; <a href="https://wa.me/{PHONE.lstrip('+')}">message us on WhatsApp</a></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</main>"""
+    (ROOT / f"{LOCAL_SLUG}.html").write_text(head + main + after, encoding="utf-8")
+
+
+def local_seo(before, after):
+    build_local_page(before, after)
+    for name in ("index.html", "service.html"):
+        p = ROOT / name
+        s = replace_local_business(p.read_text(encoding="utf-8"))
+        if name == "index.html":
+            s = add_home_section(s)
+            title, desc, canonical = PAGES[name]
+            s = clean_head(s, title, desc, canonical, extra=ld(website_schema()))
+        p.write_text(s, encoding="utf-8")
+
+
 if __name__ == "__main__":
-    index, _, after = build_posts()
+    index, before, after = build_posts()
     build_blog_index(index, after)
     clean_pages()
+    local_seo(before, after)
     build_sitemap(index)
     print(f"Built {len(index)} posts, blog index, sitemap; cleaned {len(PAGES) - 1} pages.")
