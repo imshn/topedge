@@ -20,7 +20,7 @@ for size, name in [(48, "favicon-48.png"), (96, "favicon-96.png"), (180, "apple-
     mark.resize((size, size), Image.LANCZOS).save(out / name, optimize=True)
 mark.resize((48, 48), Image.LANCZOS).save(ROOT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
 (ROOT / "site.webmanifest").write_text(json.dumps({
-    "name": "Top Edge Mediaworks - Brand Management",
+    "name": "Top Edge Mediaworks - Digital Marketing Agency",
     "short_name": "Top Edge",
     "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
               {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png"}],

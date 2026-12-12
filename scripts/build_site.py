@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.topedgemediaworks.in"
 OG_IMAGE = f"{SITE}/dd.jpeg"
 BRAND = "Top Edge MediaWorks"
-SITE_NAME = "Top Edge Mediaworks - Brand Management"  # the name the client wants shown in Google
+SITE_NAME = "Top Edge Mediaworks - Digital Marketing Agency"  # the name the client wants shown in Google
 PHONE = "+918983334443"
 LOCAL_SLUG = "digital-marketing-agency-aurangabad"
 # Public profiles of the business (Instagram and Facebook found on the web; confirm with the client).
@@ -88,7 +88,7 @@ LINK_FIXES = {
 
 # Clean titles and descriptions for the main pages.
 PAGES = {
-    "index.html": ("Top Edge Mediaworks - Brand Management | Digital Marketing Agency in Aurangabad",
+    "index.html": ("Top Edge Mediaworks - Digital Marketing Agency in Chh. Sambhajinagar (Aurangabad)",
                    "Digital marketing agency in Chh. Sambhajinagar (Aurangabad) for AI marketing, performance marketing on Google and Meta ads, website development, SEO and social media.",
                    "/"),
     "about.html": ("About Top Edge MediaWorks | Digital Marketing Agency in Aurangabad", None, "/about"),
